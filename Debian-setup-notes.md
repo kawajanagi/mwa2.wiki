@@ -126,13 +126,14 @@ Superuser created successfully.
 
 #### Start the development web server
 ```
-(mwa2_env)# python mwa2/manage.py runwsgiserver host=0.0.0.0 port=8080
-Validating models..
-System check identified no issues (0 silenced).
-May 04, 2016 - 22:49:41
-Django version 1.9.1, using settings 'munkiwebadmin.settings'
-cherrypy django_wsgiserver is running at http://0.0.0.0:8080/
-Quit the server with CONTROL-C.
+(mwa2_env)# cd mwa2
+(mwa2_env)# gunicorn -c gunicorn.py munkiwebadmin.wsgi:application
+Starting gunicorn 20.1.0
+Listening at: http://0.0.0.0:8000 (349470)
+Using worker: sync
+Booting worker with pid: 349471
+Booting worker with pid: 349472
+Booting worker with pid: 349473
 ```
 
 #### Test the server
