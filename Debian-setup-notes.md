@@ -43,13 +43,12 @@ Clone the mwa2 code from GitHub:
 ```
 (mwa2_env)# git clone https://github.com/munki/mwa2.git
 Cloning into 'mwa2'...
-remote: Counting objects: 1138, done.
-remote: Compressing objects: 100% (4/4), done.
-remote: Total 1138 (delta 0), reused 0 (delta 0), pack-reused 1134
-Receiving objects: 100% (1138/1138), 1.93 MiB | 463.00 KiB/s, done.
-Resolving deltas: 100% (544/544), done.
-Checking connectivity... done.
-Checking out files: 100% (452/452), done.
+remote: Enumerating objects: 1444, done.
+remote: Counting objects: 100% (59/59), done.
+remote: Compressing objects: 100% (46/46), done.
+remote: Total 1444 (delta 15), reused 28 (delta 8), pack-reused 1385 (from 1)
+Receiving objects: 100% (1444/1444), 2.00 MiB | 3.99 MiB/s, done.
+Resolving deltas: 100% (704/704), done.
 ```
 
 #### Clone the munkitools into the virtual environment
@@ -57,12 +56,12 @@ MWA2 makes use of `makecatalogs` from Munki. You can just copy it locally into t
 ```
 (mwa2_env)# git clone https://github.com/munki/munki.git
 Cloning into 'munki'...
-remote: Counting objects: 15612, done.
-remote: Compressing objects: 100% (12/12), done.
-remote: Total 15612 (delta 4), reused 0 (delta 0), pack-reused 15600
-Receiving objects: 100% (15612/15612), 36.39 MiB | 2.41 MiB/s, done.
-Resolving deltas: 100% (11208/11208), done.
-Checking connectivity... done.
+remote: Enumerating objects: 35375, done.
+remote: Counting objects: 100% (1697/1697), done.
+remote: Compressing objects: 100% (538/538), done.
+remote: Total 35375 (delta 1418), reused 1239 (delta 1157), pack-reused 33678 (from 3)
+Receiving objects: 100% (35375/35375), 20.88 MiB | 4.73 MiB/s, done.
+Resolving deltas: 100% (25164/25164), done.
 ```
 
 #### Duplicate and edit settings.py
@@ -78,7 +77,7 @@ Edit line 224 of `mwa2/munkiwebadmin/settings.py`, pointing `MUNKI_REPO_DIR` to 
 # APPNAME is user-visible web app name
 APPNAME = 'MunkiWebAdmin2'
 # MUNKI_REPO_DIR holds the local filesystem path to the Munki repo
-MUNKI_REPO_DIR = '/automounted/nfs/path/munki_repo'
+MUNKI_REPO_DIR = '/mnt/munki_repo'
 #MUNKI_REPO_DIR = '/Volumes/repo
 ```
 Edit line 242 of `mwa2/munkiwebadmin/settings.py` to point `MAKECATALOGS_PATH` to a copy of the `makecatalogs` tool. If you used `git clone` to get a copy of the Munki tools as suggested above, it will be in the `munki/code/client/` directory.
@@ -86,6 +85,10 @@ Edit line 242 of `mwa2/munkiwebadmin/settings.py` to point `MAKECATALOGS_PATH` t
 # path to the makecatalogs binary
 MAKECATALOGS_PATH = '/path/to/mwa2_env/munki/code/client/makecatalogs'
 ```
+Add the following line at the end of the file to refer to the FQDN of the main Apache2 website that will be allowed to talk to the Gunicorn server so that it's the only site that can do unsecure requests to Gunicorn. This is especially true if leveraging HTTPS.
+```
+# URL to the main Apache2
+CSRF_TRUSTED_ORIGINS = ['https://hostname.company.com:443']
 
 #### Initialize the app database
 ```
